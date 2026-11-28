@@ -2,6 +2,8 @@ import { SimConfig } from "./entities/sim-config.entity";
 import { User } from "./entities/user.entity";
 import { AuthorisedNode } from "./entities/authorised-node.entity";
 import { NodeProcess } from "./entities/node-process.entity";
+import { NodeCommand } from "./entities/node-command.entity";
+import { NodeCommandDelivery } from "./entities/node-command-delivery.entity";
 import { OrgConfig } from "./entities/org-config.entity";
 import { Result } from "./entities/result.entity";
 import { SimSet } from "./entities/sim-set.entity";
@@ -26,5 +28,7 @@ export const entities = [
     Run,
     User,
     AuthorisedNode,
-    NodeProcess
+    NodeProcess,
+    NodeCommand,
+    NodeCommandDelivery
 ];
