@@ -8,6 +8,7 @@ import { SimConfig } from "./sim-config.entity";
  */
 @Entity()
 @Index("SIMCONFIG_RUNINDEX", ["simConfigId", "runIndex"], { unique: true })
+@Index("RUN_COMPLETED_AT", ["completedAt"])
 export class Run extends BaseEntity {
     @PrimaryGeneratedColumn()
     id: number;
