@@ -70,6 +70,10 @@ export class SimConfig extends BaseEntity {
     @Column({ type: "double", nullable: true })
     stdDevPerformance: number;
 
+    // running mean of each metric over the counted results (metric id -> { mean, n }); null until one is reported
+    @Column({ type: "json", nullable: true })
+    avgMetrics: { [metricId: string]: { mean: number; n: number } } | null;
+
     @Column({ type: "double", nullable: true })
     entropy: number;
 

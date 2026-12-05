@@ -72,6 +72,10 @@ export class Result extends BaseEntity {
     @Column({ type: "double", nullable: true })
     performance: number;
 
+    // per-run measures the model reports (ModelPresentation.metrics), by metric id; null when it reports none
+    @Column({ type: "json", nullable: true })
+    metrics: { [metricId: string]: number } | null;
+
     @Column({ nullable: false })
     agentCount: number;
 
