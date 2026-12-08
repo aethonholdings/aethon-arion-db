@@ -13,6 +13,7 @@ import { ConfiguratorParams } from "./entities/configurator-params.entity";
 import { ConvergenceTest } from "./entities/convergence-test.entity";
 import { OptimiserState } from "./entities/optimiser-state.entity";
 import { Run } from "./entities/run.entity";
+import { Experiment } from "./entities/experiment.entity";
 
 /** All Arion entity classes, for TypeORM `entities` configuration. */
 export const entities = [
@@ -30,5 +31,6 @@ export const entities = [
     AuthorisedNode,
     NodeProcess,
     NodeCommand,
-    NodeCommandDelivery
+    NodeCommandDelivery,
+    Experiment
 ];

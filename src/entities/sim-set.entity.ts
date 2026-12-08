@@ -1,9 +1,10 @@
-import { BaseEntity, Column, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn } from "typeorm";
+import { BaseEntity, Column, Entity, Index, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 import { ModelParamsDTO, OptimiserParameters, StateType } from "aethon-arion-pipeline";
 import { OptimiserState } from "./optimiser-state.entity";
 import { SimConfigParams } from "./sim-config-params.entity";
 
 @Entity()
+@Index("SIM_SET_EXPERIMENT", ["experimentId"])
 export class SimSet extends BaseEntity {
     @PrimaryGeneratedColumn()
     id: number;
@@ -35,5 +36,13 @@ export class SimSet extends BaseEntity {
 
     @Column({ nullable: true })
     currentOptimiserStateId: number;
+
+    // the experiment that created this SimSet (experiment.id); null for SimSets created on their own
+    @Column({ type: "int", nullable: true })
+    experimentId: number | null;
+
+    // the grid cell (axis values) that produced this SimSet within its experiment; null outside grids
+    @Column({ type: "json", nullable: true })
+    cell: { [key: string]: any } | null;
 
 }

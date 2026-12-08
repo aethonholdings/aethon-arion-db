@@ -13,5 +13,6 @@ export { AuthorisedNode } from "./entities/authorised-node.entity";
 export { NodeProcess } from "./entities/node-process.entity";
 export { NodeCommand } from "./entities/node-command.entity";
 export { NodeCommandDelivery } from "./entities/node-command-delivery.entity";
+export { Experiment } from "./entities/experiment.entity";
 export { entities } from "./entities";
 export { migrations } from "./migrations";
